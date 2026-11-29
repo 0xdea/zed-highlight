@@ -92,10 +92,10 @@ jobs:
             echo "$err"
             echo "::warning::sccache unavailable, building without cache: ${err%%$'\n'*}"
           fi
-      - name: test
-        run: cargo test --workspace --locked
       - name: build
         run: cargo build --workspace --locked
+      - name: test
+        run: cargo test --workspace --locked
       - name: wasm-target
         run: rustup target add wasm32-wasip2
       - name: build-extension-wasm
@@ -123,10 +123,10 @@ jobs:
             echo "$err"
             echo "::warning::sccache unavailable, building without cache: ${err%%$'\n'*}"
           fi
-      - name: test
-        run: cargo test --workspace --locked
       - name: build
         run: cargo build --workspace --locked
+      - name: test
+        run: cargo test --workspace --locked
       - name: wasm-target
         run: rustup target add wasm32-wasip2
       - name: build-extension-wasm

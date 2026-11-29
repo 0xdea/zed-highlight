@@ -35,7 +35,7 @@ cargo install --path lsp --locked
 
 Two CI workflows live in `.github/workflows/`:
 
-- `build.yml` — runs on pushes and PRs to `master` (and manually): on Linux, fmt, build, clippy (warnings-as-errors, Cargo lints included), `cargo audit`, `cargo doc` (rustdoc warnings-as-errors), test, and the wasm extension build; macOS and Windows run test, build, and the wasm extension build. A separate job runs zizmor against all workflows. Match these locally before pushing.
+- `build.yml` — runs on pushes and PRs to `master` (and manually): on Linux, fmt, build, clippy (warnings-as-errors, Cargo lints included), `cargo audit`, `cargo doc` (rustdoc warnings-as-errors), test, and the wasm extension build; macOS and Windows run build, test, and the wasm extension build. A separate job runs zizmor against all workflows. Match these locally before pushing.
 - `release.yml` — triggers on `v*` tags (or manually): builds the LSP binary for x86_64/aarch64 Linux (via `cross`), macOS, and Windows, and publishes a GitHub Release with the archives.
 
 Dependency updates are managed via `.github/dependabot.yml` (Cargo + GitHub Actions, weekly; Actions updates grouped; 10-day cooldown).
